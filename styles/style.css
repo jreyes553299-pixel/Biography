@@ -1,0 +1,283 @@
+/* Vintage Scrapbook Theme */
+:root {
+    --bg-texture: url('paper_texture.png');
+    --paper-color: #fdfbf7;
+    --paper-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    --text-primary: #2c2c2c;
+    --text-accent: #5d4037;
+    /* Saddleish brown */
+    --highlight: #e0f2f1;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Courier Prime', monospace;
+}
+
+body {
+    background-color: #e6e0d4;
+    background-image: var(--bg-texture);
+    background-size: cover;
+    background-attachment: fixed;
+    /* Keeps texture static while scrolling */
+    background-repeat: repeat;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.scrapbook-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.main-header {
+    text-align: center;
+    margin-bottom: 50px;
+    font-family: var(--font-heading);
+}
+
+.main-header h1 {
+    font-size: 3.5rem;
+    color: #3e2723;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.header-deco {
+    font-size: 1.2rem;
+    color: #6d4c41;
+    border-top: 2px solid #8d6e63;
+    border-bottom: 2px solid #8d6e63;
+    display: inline-block;
+    padding: 10px 30px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Masonry/Grid Layout for Collage */
+.collage-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    justify-items: center;
+    /* Center items in their cells */
+    align-items: start;
+    padding-bottom: 50px;
+}
+
+/* Generalized Scrap Item */
+.scrap-item {
+    background: var(--paper-color);
+    padding: 20px;
+    position: relative;
+    box-shadow: var(--paper-shadow);
+    transition: transform 0.3s ease;
+    max-width: 320px;
+    width: 100%;
+}
+
+.scrap-item:hover {
+    transform: scale(1.02) translateY(-5px) !important;
+    /* Override rotations on hover */
+    z-index: 10;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Specific Styles */
+
+/* Polaroid */
+.polaroid {
+    background-color: #fff;
+    padding: 15px 15px 60px 15px;
+    /* Large bottom padding for caption */
+    transform: rotate(-3deg);
+}
+
+.photo-frame img {
+    width: 100%;
+    display: block;
+    filter: sepia(30%) contrast(1.1);
+    /* Vintage photo effect */
+    border: 1px solid #ddd;
+}
+
+.caption {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    /* Handwritten feel */
+    font-weight: bold;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.pin {
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle at 30% 30%, #ff5252, #b71c1c);
+    border-radius: 50%;
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Note Paper */
+.note-paper {
+    background-color: #fcf8e3;
+    /* Post-it yellow-ish */
+    transform: rotate(2deg);
+    border: 1px solid #e0e0e0;
+}
+
+.note-paper h2 {
+    font-family: var(--font-heading);
+    border-bottom: 2px dashed #aaa;
+    margin-bottom: 15px;
+    color: #3e2723;
+}
+
+.tape {
+    width: 80px;
+    height: 25px;
+    background: rgba(255, 255, 255, 0.6);
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Hobby Card */
+.hobby-card {
+    background: #e0f7fa;
+    /* Light cyan paper */
+    border-radius: 5px;
+    transform: rotate(-1deg);
+}
+
+.clip {
+    width: 40px;
+    height: 15px;
+    background: #555;
+    border-radius: 10px;
+    position: absolute;
+    top: -8px;
+    left: 20px;
+}
+
+.doodle-list {
+    list-style: none;
+    padding: 0;
+}
+
+.doodle-list li {
+    font-size: 1.1rem;
+    margin: 5px 0;
+    border-bottom: 1px dotted #aaa;
+    padding-bottom: 2px;
+}
+
+/* Torn Paper */
+.torn-paper {
+    background: #fff3e0;
+    /* Creating a jagged edge look with clip-path is nice, but simple borders work for now. 
+       Let's try a dashed border to look like a cutout. */
+    border: 2px dashed #d7ccc8;
+    text-align: center;
+    transform: rotate(1deg);
+}
+
+blockquote {
+    font-size: 1.4rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    margin: 0;
+    color: #4e342e;
+}
+
+blockquote span {
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+    font-style: normal;
+    color: #795548;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Contact Tag */
+.contact-tag {
+    background: #e8f5e9;
+    text-align: center;
+    border-left: 5px solid #66bb6a;
+}
+
+.hole {
+    width: 12px;
+    height: 12px;
+    background: #333;
+    /* Dark background to simulate hole showing through? Or just paper color */
+    background: #e6e0d4;
+    /* Matches body bg */
+    border-radius: 50%;
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.github-btn {
+    display: inline-block;
+    background: #24292e;
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.github-btn:hover {
+    background: #444d56;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #6d4c41;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* Utilities */
+.rotate-left {
+    transform: rotate(-3deg);
+}
+
+.rotate-right {
+    transform: rotate(2deg);
+}
+
+.rotate-slight {
+    transform: rotate(1deg);
+}
+
+@media (max-width: 700px) {
+    .scrapbook-container {
+        padding: 10px;
+    }
+
+    .collage-board {
+        grid-template-columns: 1fr;
+        /* Stack vertically on mobile */
+        gap: 30px;
+    }
+}
